@@ -1,0 +1,12 @@
+<html>
+<head><title>VDP order</title></head>
+<body>
+<h1>VDP order bridge test</h1>
+<script>
+  // Proves the page loaded inside the order WebView bridge.
+  AndroidFunction.sharePost('VDP-ORDER', 'https://www.nykaafashion.com/');
+  // Unique to the orders.f bridge on Android 13+; harmless (opens notification settings).
+  try { AndroidFunction.enablePushNotification(); } catch (e) {}
+</script>
+</body>
+</html>
