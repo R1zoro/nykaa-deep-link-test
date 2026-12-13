@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nykaa deeplink launcher</title>
+  <style>
+    body { font-family: sans-serif; margin: 24px; line-height: 1.5; }
+    a { display: block; padding: 14px; margin: 10px 0; border: 1px solid #333; border-radius: 8px; text-decoration: none; color: #111; }
+    small { color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Nykaa deeplink test</h1>
+  <p><small>Tap a link. Custom scheme links should open the Nykaa Fashion app directly; the https links may open the browser first.</small></p>
+
+  <a href="nykaafashion://open?type=nfweb&value=https%3A%2F%2Fr1zoro.github.io%2Fnykaa-deep-link-test%2Fphone_nfweb.html">
+    1. nfweb — custom scheme<br><small>expect: VDP nfweb page + share sheet “VDP-NFWEB”</small>
+  </a>
+
+  <a href="nykaafashion://open?type=order&value=https%3A%2F%2Fr1zoro.github.io%2Fnykaa-deep-link-test%2Fphone_order.html">
+    2. order — custom scheme<br><small>expect: VDP order page + share sheet “VDP-ORDER” (Android 13+: notification settings too)</small>
+  </a>
+
+  <a href="https://www.nykaafashion.com/?type=nfweb&value=https%3A%2F%2Fr1zoro.github.io%2Fnykaa-deep-link-test%2Fphone_nfweb.html">
+    3. nfweb — https App Link<br><small>fallback; may open the browser instead of the app</small>
+  </a>
+
+  <a href="https://www.nykaafashion.com/?type=order&value=https%3A%2F%2Fr1zoro.github.io%2Fnykaa-deep-link-test%2Fphone_order.html">
+    4. order — https App Link<br><small>fallback; may open the browser instead of the app</small>
+  </a>
+</body>
+</html>
