@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nykaa Fashion — token reachability</title>
+  <title>Nykaa Fashion — bridge/action demo</title>
   <style>
     body { font-family: system-ui, sans-serif; margin: 20px; line-height: 1.5; }
     h1 { font-size: 1.25rem; }
@@ -13,7 +13,7 @@
   </style>
 </head>
 <body>
-  <h1>Nykaa Fashion — community deeplink token reachability</h1>
+  <h1>Nykaa Fashion — community deeplink bridge/action demo</h1>
   <div id="out">reading cookies…</div>
 
   <button onclick="act('share')">Native share (sharePost)</button>
@@ -31,12 +31,10 @@
       return out;
     }
     var c = cookieMap();
-    var ncid = c['NCID'] || '';
     var lines = [];
     lines.push('typeof AndroidFunction = ' + (typeof AndroidFunction));
-    lines.push('cookie names = ' + Object.keys(c).join(', '));
-    lines.push('NCID length = ' + ncid.length);
-    lines.push('NCID value = ' + ncid);
+    lines.push('document.cookie names = ' + Object.keys(c).join(', '));
+    lines.push('NCID: sent by the app in the Cookie header; not exposed to document.cookie');
     document.getElementById('out').textContent = lines.join('\n');
 
     function act(name) {
